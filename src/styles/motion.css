@@ -1,0 +1,31 @@
+/* What the motion needs on top of page.css. Nothing here changes the design at rest. */
+
+/* Dots and packets may fly past the edge without widening the page. */
+.ar{overflow-x:clip}
+
+/* DotField's canvas sits exactly over its text, with room around it for loose dots. */
+.dot:has(canvas){position:relative}
+.dot canvas{display:none;position:absolute;left:-56px;top:-56px;pointer-events:none}
+.sky{display:none;position:absolute;left:0;width:100%;pointer-events:none}
+
+.ha div{position:relative}
+.ask,.code{display:block}
+.ask-caret{position:absolute;left:0;top:0;width:9px;height:22px;background:#006838;opacity:0;pointer-events:none}
+
+.pulse{stroke-dasharray:7 93;stroke-dashoffset:7}
+[data-cube]{pointer-events:all}
+.tools li{overflow:hidden}
+.tools svg{transform-origin:center}
+.tools circle{transform-box:fill-box;transform-origin:center}
+
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+/* The logo's tile makes a half turn, and the arrow leaves and comes back in. */
+.logo .o-tile{transform-origin:82px 78px;transition:transform .6s cubic-bezier(.34,1.5,.5,1)}
+.home:hover .o-tile{transform:rotate(180deg)}
+.cta .chip{overflow:hidden}
+.cta:hover .chip svg,.cta:focus-visible .chip svg{animation:through .52s cubic-bezier(.6,0,.3,1)}
+.cta,.btn{transition:background-color .2s}
+.cta:active,.btn:active{transform:translateY(1px)}
+}
+@keyframes through{49.9%{transform:translateX(38px)}50%{transform:translateX(-38px)}}
